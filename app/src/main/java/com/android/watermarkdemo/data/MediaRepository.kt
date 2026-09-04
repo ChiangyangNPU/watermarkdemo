@@ -23,7 +23,7 @@ import java.io.ByteArrayOutputStream
 class MediaRepository(private val context: Context) {
 
     /**
-     * 将 [bitmap] 以 JPEG 形式保存到 MediaStore 的 Pictures/ForWatermark 目录
+     * 将 [bitmap] 以 JPEG 形式保存到 MediaStore 的 Pictures/WatermarkDemo 目录
      *
      * @param bitmap 待保存的水印渲染结果
      * @param quality JPEG 压缩质量（0-100），默认 100
@@ -35,14 +35,14 @@ class MediaRepository(private val context: Context) {
         val values = ContentValues().apply {
             put(
                 MediaStore.Images.Media.DISPLAY_NAME,
-                "ForWatermark_${System.currentTimeMillis()}.jpg"
+                "WatermarkDemo_${System.currentTimeMillis()}.jpg"
             )
             put(MediaStore.Images.Media.MIME_TYPE, "image/jpeg")
             put(MediaStore.Images.Media.WIDTH, bitmap.width)
             put(MediaStore.Images.Media.HEIGHT, bitmap.height)
             put(
                 MediaStore.Images.Media.RELATIVE_PATH,
-                Environment.DIRECTORY_PICTURES + "/ForWatermark"
+                Environment.DIRECTORY_PICTURES + "/WatermarkDemo"
             )
             put(MediaStore.Images.Media.IS_PENDING, 1)
         }

@@ -19,6 +19,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "ForWatermark"
+rootProject.name = "WatermarkDemo"
 include(":app")
  

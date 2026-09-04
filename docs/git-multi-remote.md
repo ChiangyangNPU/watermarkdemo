@@ -1,8 +1,8 @@
-# ForWatermark 多远程仓库同步指南
+# WatermarkDemo 多远程仓库同步指南
 
 ## 1. 概述
 
-ForWatermark 代码同时托管在 **Gitee** 和 **GitHub** 两个远程仓库，本地 `master` 分支分别推送为两个平台的分支名：
+WatermarkDemo 代码同时托管在 **Gitee** 和 **GitHub** 两个远程仓库，本地 `master` 分支分别推送为两个平台的分支名：
 
 | 远程名 | 地址 | 协议 | 推送目标分支 |
 |--------|------|------|--------------|

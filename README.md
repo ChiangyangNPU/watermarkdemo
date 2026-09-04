@@ -1,8 +1,8 @@
-# ForWatermark
+# WatermarkDemo
 
 ## 1. 项目简介
 
-ForWatermark 是一个边框水印 Demo，专注于演示三种边框水印效果的渲染流程，只保留与水印渲染相关的最小可运行集合。
+WatermarkDemo 是一个边框水印 Demo，专注于演示三种边框水印效果的渲染流程，只保留与水印渲染相关的最小可运行集合。
 
 工程通过 Jetpack Compose 构建单 Activity 界面，用户从相册选图后，可在前景边框、虚化透明边框、DSL 相框三种模式间切换并预览渲染结果。其中前景边框依赖 RMBG-1.4 ONNX 抠图模型（通过 C++ JNI + ONNX Runtime 推理），DSL 相框通过解析 `watermark.conf` 配置文件渲染 35+ 种相框样式（哈苏、徕卡、佳能等）。
 
@@ -22,7 +22,7 @@ ForWatermark 是一个边框水印 Demo，专注于演示三种边框水印效�
 - 使用 Android Photo Picker 选图，`minSdk=35` 无需 `READ_MEDIA_IMAGES` 权限
 - DSL 引擎移植自 `WaterMarkUtil`，支持坐标表达式、EXIF 字段、GPS 度分秒、可见性依赖等高级特性
 - 纯 Jetpack Compose UI，单 Activity 架构，去 Hilt 改为手动构造单例
-- 渲染结果可一键保存到相册（`MediaStore` 写入 `Pictures/ForWatermark`，`minSdk=35` 无需存储权限）
+- 渲染结果可一键保存到相册（`MediaStore` 写入 `Pictures/WatermarkDemo`，`minSdk=35` 无需存储权限）
 - 保存后可点击「查看」拉起系统图库预览最新保存的水印照片
 
 ## 3. 工程架构
@@ -53,7 +53,7 @@ graph TD
     end
 
     subgraph System["系统 MediaStore"]
-        MS["Pictures/ForWatermark<br/>(保存的 JPEG)"]
+        MS["Pictures/WatermarkDemo<br/>(保存的 JPEG)"]
     end
 
     MA -->|"FOREGROUND 模式"| FFC
@@ -96,14 +96,14 @@ graph TD
 | `app/src/main/java/com/android/watermarkdemo/utils/` | 工具类（`ExifData` 等） |
 | `app/src/main/AndroidManifest.xml` | 清单文件，仅声明 `MainActivity`，无任何运行时权限 |
 | `gradle/libs.versions.toml` | 版本目录（AGP、Kotlin、Compose BOM、ONNX Runtime 等） |
-| `settings.gradle.kts` | 工程设置，`rootProject.name = "ForWatermark"` |
+| `settings.gradle.kts` | 工程设置，`rootProject.name = "WatermarkDemo"` |
 
 ## 5. 关键模块说明
 
 | 类 / 文件 | 职责 |
 |-----------|------|
 | `MainActivity` | Compose 单 Activity 入口，持有 `RmbgSegmenter`、`ForegroundFrameComposer`、`MediaRepository` 单例，负责选图、模式切换、调度渲染、保存与查看 |
-| `MediaRepository` | 媒体数据仓库，将渲染结果 Bitmap 压缩为 JPEG 写入 `MediaStore` 的 `Pictures/ForWatermark`，返回 Uri 供「查看」使用 |
+| `MediaRepository` | 媒体数据仓库，将渲染结果 Bitmap 压缩为 JPEG 写入 `MediaStore` 的 `Pictures/WatermarkDemo`，返回 Uri 供「查看」使用 |
 | `ForegroundFrameComposer` | 前景边框合成器，策略模式实现 4 层 Canvas 渲染（原图 → 白色相框 Path 孔洞 → 抠图主体 → EXIF 文字） |
 | `ForegroundFrameComposer.FrameConfig` | 前景边框配置数据类，包含 `marginRatio`、`borderWidthPx`、`cornerRadiusDp`、`infoHeightRatio`、`subjectScale`、`showInfo`、`customInfoText` |
 | `ForegroundFrameComposer.GuidedFrameStrategy` | 思路 A 预览引导模式策略，白框居中、4 层顺序不可调换 |
@@ -302,16 +302,16 @@ sequenceDiagram
 
 ## 9. 集成步骤
 
-从零搭建运行 ForWatermark 的步骤：
+从零搭建运行 WatermarkDemo 的步骤：
 
 1. **clone 工程**
    ```bash
-   git clone <仓库地址> ForWatermark
-   cd ForWatermark
+   git clone <仓库地址> WatermarkDemo
+   cd WatermarkDemo
    ```
 
 2. **用 Android Studio 打开**
-   - 启动 Android Studio，选择 `Open`，定位到 `ForWatermark` 根目录
+   - 启动 Android Studio，选择 `Open`，定位到 `WatermarkDemo` 根目录
    - Android Studio 会自动识别 `settings.gradle.kts` 与 `app/build.gradle.kts`
 
 3. **等待 Gradle 同步**

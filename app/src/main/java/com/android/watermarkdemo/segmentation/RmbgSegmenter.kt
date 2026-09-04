@@ -48,7 +48,7 @@ class RmbgSegmenter(private val context: Context) {
 
         /**
          * 调试开关：true 时每次 segment() 都把蒙版转成灰度可视化 PNG
-         * 保存到相册 Pictures/ForWatermark_Mask，用于检查蒙版 alpha
+         * 保存到相册 Pictures/WatermarkDemo_Mask，用于检查蒙版 alpha
          * 是否干净（背景应为纯黑，灰色雾状区域即软边缘/背景误判）。
          * 验证完成后改回 false 即可。
          */
@@ -274,7 +274,7 @@ class RmbgSegmenter(private val context: Context) {
                 put(MediaStore.Images.Media.WIDTH, width)
                 put(MediaStore.Images.Media.HEIGHT, height)
                 put(MediaStore.Images.Media.RELATIVE_PATH,
-                    Environment.DIRECTORY_PICTURES + "/ForWatermark_Mask")
+                    Environment.DIRECTORY_PICTURES + "/WatermarkDemo_Mask")
                 put(MediaStore.Images.Media.IS_PENDING, 1)
             }
             val uri = context.contentResolver.insert(

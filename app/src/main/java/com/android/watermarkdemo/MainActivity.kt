@@ -83,7 +83,7 @@ class MainActivity : AppCompatActivity() {
         setContent {
             MaterialTheme {
                 Surface(color = MaterialTheme.colorScheme.background) {
-                    ForWatermarkScreen()
+                    WatermarkDemoScreen()
                 }
             }
         }
@@ -98,7 +98,7 @@ enum class WatermarkMode(val displayName: String) {
 }
 
 @Composable
-fun ForWatermarkScreen() {
+fun WatermarkDemoScreen() {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
 
@@ -291,7 +291,7 @@ fun ForWatermarkScreen() {
                                     }
                                 }
                             } catch (e: Exception) {
-                                Log.e("ForWatermark", "Render failed", e)
+                                Log.e("WatermarkDemo", "Render failed", e)
                                 null
                             }
                         }
@@ -303,7 +303,7 @@ fun ForWatermarkScreen() {
                 enabled = !isLoading && originalBitmap != null
             ) { Text(if (isLoading) "渲染中..." else "应用") }
             Spacer(Modifier.width(8.dp))
-            // 保存：将渲染结果 resultBitmap 以 JPEG 写入 MediaStore 的 Pictures/ForWatermark
+            // 保存：将渲染结果 resultBitmap 以 JPEG 写入 MediaStore 的 Pictures/WatermarkDemo
             // minSdk=35，分区存储下写入应用自建的 MediaStore 记录无需存储权限
             Button(
                 onClick = {
