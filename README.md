@@ -16,6 +16,12 @@ WatermarkDemo 是一个边框水印 Demo，专注于演示三种边框水印效�
 | `BLUR` | 虚化透明边框 | `DslWatermarkEngine.renderBlurBorder` | 高斯模糊背景 + 圆角照片 + 底部拍摄参数，配置来自 `watermark.conf` 中的"虚化透明边框"样式 |
 | `DSL` | DSL 相框 | `DslWatermarkEngine` | 解析 `watermark.conf` 渲染哈苏/徕卡/佳能等 35+ 种相框样式，支持下拉菜单选择 |
 
+### 效果示例
+
+| 前景边框（FOREGROUND） | 虚化透明边框（BLUR） |
+|:---:|:---:|
+| ![前景边框：白色拍立得相框，树干穿透白框延伸到底部，底部白条显示 26mm f/1.8 1/124s ISO100](docs/images/foreground-frame.jpg) | ![虚化透明边框：高斯模糊背景 + 圆角照片，底部显示机型、拍摄时间与焦距/光圈/曝光/ISO](docs/images/blur-border.jpg) |
+
 其他特性：
 
 - 内置 RMBG-1.4 ONNX 抠图模型（`assets/models/rmbg14.onnx`，约 42MB），通过 C++ JNI 调用 ONNX Runtime 推理
